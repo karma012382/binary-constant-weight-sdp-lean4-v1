@@ -1,6 +1,6 @@
 # Three upper bounds for binary constant-weight codes
 
-KΛRMA Research · v1.0.2 · Checked 26 December 2026 (against revision 71e8d0aa of 24 December 2026)
+KΛRMA Research · v1.0.3 · 26 December 2026
 
 For a binary code of length $n$, weight $w$ and minimum Hamming distance at least $d$, let $A(n,d,w)$ be the largest possible number of distinct words. We prove
 
@@ -18,9 +18,9 @@ Each proof rules out a single cardinality $T$ by giving two incompatible signs f
 | $(27,8,12)$ | 10460 | 10459 | 10348 | 112 | 111 |
 | $(28,8,14)$ | 22710 | 22419 | 22147 | 563 | 272 |
 
-The two rightmost columns subtract our bound from each published entry. We use the table maintained by Brouwer [B] and the upper bounds recorded by ekrenzke [K] at revision 71e8d0aa. The latter already improve all three entries in [B]. The figures measure changes from these specific sources.
+The two rightmost columns give the decrease from each published entry. The sources are the table maintained by Brouwer [B] and the upper bounds recorded by ekrenzke [K] at commit 71e8d0aa of 24 December 2026, both checked on 26 December 2026. In all three cases the entry in [K] is the smaller one.
 
-Prior work includes the quadruple semidefinite bounds of Polak [P] and the exact rational certificate of Chang [C] for a different parameter set. Relative to the Brouwer tables and ekrenzke/constant-weight-codes (commit 71e8d0aa of 24 December 2026, checked 26 December 2026), these three Lean 4.37.1 certificates lower $A(22,6,9)$ from $3691$ to $3668$, $A(27,8,12)$ from $10459$ to $10348$, and $A(28,8,14)$ from $22419$ to $22147$; tightness of these upper bounds remains open.
+Semidefinite bounds from quadruples of codewords are due to Polak [P], and Chang [C] gives an exact rational certificate for $A(19,6,8)$. Relative to the smaller published entries, the three integer certificates of this note lower the upper bound for $A(22,6,9)$ from $3691$ to $3668$, for $A(27,8,12)$ from $10459$ to $10348$, and for $A(28,8,14)$ from $22419$ to $22147$. Whether these bounds are attained is open.
 
 ## 2. Size of the certificates
 
@@ -30,7 +30,7 @@ Prior work includes the quadruple semidefinite bounds of Polak [P] and the exact
 | 27 | 10349 | 1374 | 333 | 9 | 48 |
 | 28 | 22148 | 1891 | 443 | 11 | 62 |
 
-The module counts cover generated sources only. The proofs share 15 base modules. Lengths 22 and 28 also use nine modules for additional inequalities. The union has 161 Lean modules. Only the three displayed bounds are included. The other 23 cases in the initial series and both subsequent series are outside this verification scope.
+The module counts refer to the generated sources. The proofs share 15 base modules, and lengths 22 and 28 also use nine modules for additional inequalities. The formalization has 161 Lean modules in total.
 
 ## 3. From triples to an integer contradiction
 
@@ -66,7 +66,7 @@ For a covering block, let $h$ count codewords at distance $\delta$ from a refere
 
 Linear rows use regional size bounds, including coordinate deletion and integral distance sums. The extended rules count intervals by fixing ones and zeros, bound a child event by a parent event, use $z(z-1)\ge0$ for an integer histogram statistic $z$, and bound a clipped linear score. For the last rule the $k$ words with positive scores have column sums $c_j$ satisfying $\sum_j c_j=wk$ and $\sum_j c_j^2\le wk^2-\delta k(k-1)$ by summing pair distances.
 
-## 5. Verification record
+## 5. Verification
 
 | Length | Exported declarations | nanoda checked |
 |---|---|---|
@@ -74,7 +74,7 @@ Linear rows use regional size bounds, including coordinate deletion and integral
 | 27 | 5,814 | 6,220 |
 | 28 | 6,619 | 7,033 |
 
-The original Lean 4.37.1 proofs passed kernel checking, leanchecker and nanoda without Mathlib. Their reported axioms were propext, Classical.choice and Quot.sound. The two counts come from different tools. We checked the renamed sources by reversing the edits and comparing bytes. The renamed tree was then rebuilt from scratch and passed the same two checkers with the counts above. Python replays integer inequalities independently of the Lean build.
+The proofs use Lean 4.37.1 without Mathlib. The three theorems depend on the standard axioms propext, Classical.choice and Quot.sound. Two builds from an empty directory produced identical object files for all 161 modules, and leanchecker and nanoda accepted the three exports. The table lists the exported declarations and the declarations checked by nanoda. The program verify.py replays the integer certificates and all 27 shell inequalities independently of the Lean build.
 
 ## References
 
