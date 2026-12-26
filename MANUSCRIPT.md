@@ -1,6 +1,6 @@
 # Three upper bounds for binary constant-weight codes
 
-KΛRMA Research · v1.0.0 · 24 December 2026 comparison
+KΛRMA Research · v1.0.1 · 24 December 2026 comparison
 
 For a binary code of length $n$, weight $w$ and minimum Hamming distance at least $d$, let $A(n,d,w)$ be the largest possible number of distinct words. We prove
 
@@ -20,7 +20,7 @@ Each proof rules out a single cardinality $T$ by giving two incompatible signs f
 
 The two rightmost columns subtract our bound from each published entry. We use the table maintained by Brouwer [B] and the upper bounds recorded by ekrenzke [K] at revision 71e8d0aa. The latter already improve all three entries in [B]. The figures measure changes from these specific sources.
 
-Prior work includes the quadruple semidefinite bounds of Polak [P] and the exact rational certificate of Chang [C] for a different parameter set. Relative to the Brouwer tables and ekrenzke/constant-weight-codes (commit 71e8d0aa, checked 24 December 2026), these three Lean 4.37.1 certificates lower $A(22,6,9)$ from $3691$ to $3668$, $A(27,8,12)$ from $10459$ to $10348$, and $A(28,8,14)$ from $22219$ to $22147$; tightness of these upper bounds remains open.
+Prior work includes the quadruple semidefinite bounds of Polak [P] and the exact rational certificate of Chang [C] for a different parameter set. Relative to the Brouwer tables and ekrenzke/constant-weight-codes (commit 71e8d0aa, checked 24 December 2026), these three Lean 4.37.1 certificates lower $A(22,6,9)$ from $3691$ to $3668$, $A(27,8,12)$ from $10459$ to $10348$, and $A(28,8,14)$ from $22419$ to $22147$; tightness of these upper bounds remains open.
 
 ## 2. Size of the certificates
 
