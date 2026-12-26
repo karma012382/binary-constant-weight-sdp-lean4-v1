@@ -1,6 +1,6 @@
 # Three upper bounds for binary constant-weight codes
 
-KΛRMA Research · Release v1.0.1 · MIT License
+KΛRMA Research · Release v1.0.2 · MIT License
 
 The English note gives the argument and the comparison with the tables. See SUMMARY_KO.md for the Korean summary. The only claims are upper bounds on the maximum number of distinct binary words of length n and weight w at pairwise Hamming distance at least d.
 

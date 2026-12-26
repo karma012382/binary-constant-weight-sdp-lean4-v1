@@ -14,7 +14,7 @@
 \begin{document}
 {\color{sea}\small\bfseries CODING THEORY \quad / \quad RESEARCH NOTE}\par
 {\color{ink}\LARGE\bfseries Three upper bounds for binary\\[3pt]constant-weight codes}\par
-K$\Lambda$RMA Research \enspace v1.0.1 \hfill Comparison as of 24 December 2026\par
+K$\Lambda$RMA Research \enspace v1.0.2 \hfill Checked 26 December 2026 (rev.\ 71e8d0aa, 24 Dec 2026)\par
 
 
 For a binary code of length $n$, weight $w$ and minimum Hamming distance at least $d$, let $A(n,d,w)$ be the largest possible number of distinct words. We prove
@@ -33,7 +33,7 @@ $(28,8,14)$ & 22710 & 22419 & 22147 & 563 & 272\\\bottomrule\end{tabular}\end{ce
 
 The two rightmost columns subtract our bound from each published entry. We use the table maintained by Brouwer [B] and the upper bounds recorded by ekrenzke [K] at revision 71e8d0aa. The latter already improve all three entries in [B]. The figures measure changes from these specific sources.
 
-Prior work includes the quadruple semidefinite bounds of Polak [P] and the exact rational certificate of Chang [C] for a different parameter set. Relative to the Brouwer tables and \texttt{ekrenzke/constant-weight-codes} (commit \texttt{71e8d0aa}, checked 24 December 2026), these three Lean 4.37.1 certificates lower $A(22,6,9)$ from $3691$ to $3668$, $A(27,8,12)$ from $10459$ to $10348$, and $A(28,8,14)$ from $22419$ to $22147$; tightness of these upper bounds remains open.
+Prior work includes the quadruple semidefinite bounds of Polak [P] and the exact rational certificate of Chang [C] for a different parameter set. Relative to the Brouwer tables and \texttt{ekrenzke/constant-weight-codes} (commit \texttt{71e8d0aa} of 24 December 2026, checked 26 December 2026), these three Lean 4.37.1 certificates lower $A(22,6,9)$ from $3691$ to $3668$, $A(27,8,12)$ from $10459$ to $10348$, and $A(28,8,14)$ from $22419$ to $22147$; tightness of these upper bounds remains open.
 
 \section*{\color{ink}2. Size of the certificates}
 
