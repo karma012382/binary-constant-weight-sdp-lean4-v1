@@ -1,6 +1,6 @@
 # Three upper bounds for binary constant-weight codes
 
-KΛRMA Research · v1.0.3 · 26 December 2026
+KΛRMA Research · v1.0.4 · 27 December 2026
 
 For a binary code of length $n$, weight $w$ and minimum Hamming distance at least $d$, let $A(n,d,w)$ be the largest possible number of distinct words. We prove
 
@@ -18,9 +18,9 @@ Each proof rules out a single cardinality $T$ by giving two incompatible signs f
 | $(27,8,12)$ | 10460 | 10459 | 10348 | 112 | 111 |
 | $(28,8,14)$ | 22710 | 22419 | 22147 | 563 | 272 |
 
-The two rightmost columns give the decrease from each published entry. The sources are the table maintained by Brouwer [B] and the upper bounds recorded by ekrenzke [K] at commit 71e8d0aa of 24 December 2026, both checked on 26 December 2026. In all three cases the entry in [K] is the smaller one.
+The two rightmost columns give the decrease from each published entry. The sources are the table maintained by Brouwer [B] and the upper bounds recorded by ekrenzke [K] at commit 71e8d0aa of 24 December 2026, both checked on 26 December 2026. In all three cases the entry in [K] is the smaller one. For $A(22,6,9)$, the Lean development [R] of 13 December 2026 gives 3733.
 
-Semidefinite bounds from quadruples of codewords are due to Polak [P], and Chang [C] gives an exact rational certificate for $A(19,6,8)$. Relative to the smaller published entries, the three integer certificates of this note lower the upper bound for $A(22,6,9)$ from $3691$ to $3668$, for $A(27,8,12)$ from $10459$ to $10348$, and for $A(28,8,14)$ from $22419$ to $22147$. Whether these bounds are attained is open.
+Semidefinite bounds from triples of codewords go back to Schrijver [S]. Polak [P] uses quadruples for constant-weight codes, and Chang [C] gives an exact rational certificate for $A(19,6,8)$. The entries of [K] come from three-point bounds with Lean proofs, using Mathlib, and the covering blocks, histogram inequalities and clipped scores of Section 4 also appear there. Relative to the smaller published entries, the three integer certificates lower the upper bound for $A(22,6,9)$ from $3691$ to $3668$, for $A(27,8,12)$ from $10459$ to $10348$, and for $A(28,8,14)$ from $22419$ to $22147$. Whether these bounds are attained is open.
 
 ## 2. Size of the certificates
 
@@ -64,7 +64,7 @@ The semidefinite certificate uses weighted Gram identities $sM=\sum_j d_j v_jv_j
 
 For a covering block, let $h$ count codewords at distance $\delta$ from a reference set and $b$ those closer. If $b>0$, the triangle inequality forces $b=1$ and $h=0$. Otherwise the boundary difference sets are disjoint. Counting their coordinates inside and outside the reference set gives a cap $q$ on $h$. Thus the multiplier $q-h-qb$ is nonnegative.
 
-Linear rows use regional size bounds, including coordinate deletion and integral distance sums. The extended rules count intervals by fixing ones and zeros, bound a child event by a parent event, use $z(z-1)\ge0$ for an integer histogram statistic $z$, and bound a clipped linear score. For the last rule the $k$ words with positive scores have column sums $c_j$ satisfying $\sum_j c_j=wk$ and $\sum_j c_j^2\le wk^2-\delta k(k-1)$ by summing pair distances.
+Linear rows use regional size bounds, including coordinate deletion and integral distance sums, with shell constraints of the type studied by Kang, Kim and Toan [KKT]. The extended rules count intervals by fixing ones and zeros, bound a child event by a parent event, use $z(z-1)\ge0$ for an integer histogram statistic $z$, and bound a clipped linear score. For the last rule the $k$ words with positive scores have column sums $c_j$ satisfying $\sum_j c_j=wk$ and $\sum_j c_j^2\le wk^2-\delta k(k-1)$ by summing pair distances.
 
 ## 5. Verification
 
@@ -84,4 +84,10 @@ The proofs use Lean 4.37.1 without Mathlib. The three theorems depend on the sta
 
 - [K] ekrenzke. Constant-weight codes, upper-bounds.tsv, revision 71e8d0aa. <https://github.com/ekrenzke/constant-weight-codes/blob/71e8d0aa/upper-bounds.tsv>
 
+- [KKT] B. G. Kang, H. K. Kim and P. T. Toan. Improved linear programming bounds on sizes of constant-weight codes. <https://arxiv.org/abs/1108.5104>
+
 - [P] S. Polak. Semidefinite programming bounds for constant weight codes. <https://arxiv.org/abs/1703.05171>
+
+- [R] RoaminS. Formal Lean 4 upper bounds for binary constant-weight codes. <https://github.com/RoaminS/brouwer-cw-bounds-lean4>
+
+- [S] A. Schrijver. New code upper bounds from the Terwilliger algebra and semidefinite programming. IEEE Transactions on Information Theory 51 (2005), 2859–2866. <https://doi.org/10.1109/TIT.2005.851748>

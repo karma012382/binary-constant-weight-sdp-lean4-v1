@@ -14,7 +14,7 @@ The generator
 Extended extension (stage 2): in deep-only mode every reference row kind is emitted.  Histogram rows (`hist`),
 clipped projection rows (`clip`), parent rows (`parent`) and interval rows of any shape (`interval`
 outside the merge-convertible shapes) go to the extended certificate `Cert2` (WeightBound.Extended).  The orbit
-values are cross-checked against the reference integer verifier semantics (checks/verify.py), row by row
+values are cross-checked against the reference integer verifier semantics (lean/checks/arithmetic.py), row by row
 for exactly the kept parts.  With no extended rows the output is the base output, byte for byte.
 
 usage: python3 generate.py --deep D.json [--prim P.json --keep replay.json] --out DIR --ns NAME [--chunk N]

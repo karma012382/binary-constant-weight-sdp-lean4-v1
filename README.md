@@ -1,6 +1,6 @@
 # Three upper bounds for binary constant-weight codes
 
-KΛRMA Research · Release v1.0.3 · MIT License
+KΛRMA Research · Release v1.0.4 · MIT License
 
 Let A(n,d,w) be the maximum number of distinct binary words of length n and weight w at pairwise Hamming distance at least d. This package proves three upper bounds for A(n,d,w). Each bound has an exact integer semidefinite certificate and a Lean 4 kernel proof, and an independent integer replay evaluates the certificates.
 
