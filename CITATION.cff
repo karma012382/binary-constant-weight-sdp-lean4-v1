@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software or proofs, please cite it as below."
+type: software
+title: "Three upper bounds for binary constant-weight codes: Lean 4 Proofs and Exact-Integer SDP Certificates"
+version: "1.0.4"
+date-released: "2026-12-26"
+doi: "10.5281/zenodo.25658382"
+url: "https://github.com/karma012382/binary-constant-weight-sdp-lean4-v1"
+license: MIT
+authors:
+  - family-names: Kim
+    given-names: Kangsu
+    affiliation: "KΛRMA Research"
+    email: "KARMA082@proton.me"
+    orcid: "https://orcid.org/0009-0003-3133-8151"
