@@ -51,3 +51,7 @@ python -I -B -X utf8 generator/generate.py --deep data/proof_28_8_14.json --ns A
 ```
 
 Length 27 uses a subset of the blocks and rows and a scaled Gram decomposition. The replay file records the retained indices, which refer to the order of the length 27 input, and the orbit coefficients. The other two cases use the full input directly. The generator runs offline and needs no numerical solver.
+
+## Contact
+
+If you build on these results, please cite this release and let us know: https://thebenchmarque.com/karma-research#krForm
