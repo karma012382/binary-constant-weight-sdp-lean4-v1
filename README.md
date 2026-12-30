@@ -1,8 +1,8 @@
 # Three upper bounds for binary constant-weight codes
 
-KΛRMA Research · Release v1.0.4 · MIT License
+KΛRMA Research · Release v1.0.5 · MIT License
 
-Let A(n,d,w) be the maximum number of distinct binary words of length n and weight w at pairwise Hamming distance at least d. This package proves three upper bounds for A(n,d,w). Each bound has an exact integer semidefinite certificate and a Lean 4 kernel proof, and an independent integer replay evaluates the certificates.
+Let A(n,d,w) be the maximum number of distinct binary words of length n and weight w at pairwise Hamming distance at least d. This package proves three upper bounds for A(n,d,w). Each bound has an exact integer semidefinite certificate and a Lean 4 kernel proof, and a separate integer replay evaluates the certificates.
 
 | (n,d,w) | Brouwer | ekrenzke | Upper bound | Lean theorem in WeightBound |
 | --- | ---: | ---: | ---: | --- |
@@ -21,11 +21,11 @@ python -I -B -X utf8 verify.py
 python -I -B -X utf8 verify.py --force-fail
 ```
 
-The first command checks the listed SHA-256 digests, reads the orbit terms from the Lean files, tests all 27 shell inequalities and independently evaluates the three full integer certificates. Success prints FloatOps=0 BAD=0 EXIT=0. The second command makes a diagonal entry negative in memory. It must report BAD=1 and exit with status 1. Keep assertions enabled. SHA256SUMS.txt lists every distributed file except itself.
+The first command checks the listed SHA-256 digests, reads the orbit terms from the Lean files, tests all 27 shell inequalities and evaluates the three full integer certificates. Success prints FloatOps=0 BAD=0 EXIT=0. The second command makes a diagonal entry negative in memory. It must report BAD=1 and exit with status 1. Keep assertions enabled. SHA256SUMS.txt lists every distributed file except itself.
 
 ## Lean replay
 
-The proofs use Lean 4.37.1 without Mathlib. The three theorems depend on the standard axioms propext, Classical.choice and Quot.sound. leanchecker and nanoda accepted the three exports with only these axioms permitted.
+The proofs use Lean 4.37.1 without Mathlib. The three theorems depend on the standard axioms propext, Classical.choice and Quot.sound. The checkers leanchecker and nanoda accepted the three exports with only these axioms permitted.
 
 To repeat the build, use Lean 4.37.1 and a writable copy. A serial build takes about half an hour, and WeightBound/A28/Main.lean needs about 10 GB of memory. From the lean directory, the following POSIX shell commands compile one module at a time in dependency order and inspect the public theorems.
 

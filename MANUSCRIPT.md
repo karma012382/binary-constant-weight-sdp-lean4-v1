@@ -1,6 +1,6 @@
 # Three upper bounds for binary constant-weight codes
 
-KΛRMA Research · v1.0.4 · 27 December 2026
+KΛRMA Research · v1.0.5 · 30 December 2026
 
 For a binary code of length $n$, weight $w$ and minimum Hamming distance at least $d$, let $A(n,d,w)$ be the largest possible number of distinct words. We prove
 
@@ -74,7 +74,7 @@ Linear rows use regional size bounds, including coordinate deletion and integral
 | 27 | 5,814 | 6,220 |
 | 28 | 6,619 | 7,033 |
 
-The proofs use Lean 4.37.1 without Mathlib. The three theorems depend on the standard axioms propext, Classical.choice and Quot.sound. Two builds from an empty directory produced identical object files for all 161 modules, and leanchecker and nanoda accepted the three exports. The table lists the exported declarations and the declarations checked by nanoda. The program verify.py replays the integer certificates and all 27 shell inequalities independently of the Lean build.
+The proofs use Lean 4.37.1 without Mathlib. The three theorems depend on the standard axioms propext, Classical.choice and Quot.sound. The checkers leanchecker and nanoda accepted the three exports. The table lists the exported declarations and the declarations checked by nanoda. The program verify.py replays the integer certificates and all 27 shell inequalities separately from the Lean build.
 
 ## References
 

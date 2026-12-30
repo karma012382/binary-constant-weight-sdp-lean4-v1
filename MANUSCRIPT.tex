@@ -14,7 +14,7 @@
 \begin{document}
 {\color{sea}\small\bfseries CODING THEORY \quad / \quad RESEARCH NOTE}\par
 {\color{ink}\LARGE\bfseries Three upper bounds for binary\\[3pt]constant-weight codes}\par
-K$\Lambda$RMA Research \enspace v1.0.4 \hfill 27 December 2026\par
+K$\Lambda$RMA Research \enspace v1.0.5 \hfill 30 December 2026\par
 
 
 For a binary code of length $n$, weight $w$ and minimum Hamming distance at least $d$, let $A(n,d,w)$ be the largest possible number of distinct words. We prove
@@ -81,7 +81,7 @@ Length & Exported declarations & nanoda checked\\ \midrule
 27 & 5,814 & 6,220\\
 28 & 6,619 & 7,033\\\bottomrule\end{tabular}\end{center}
 
-The proofs use Lean 4.37.1 without Mathlib. The three theorems depend on the standard axioms propext, Classical.choice and Quot.sound. Two builds from an empty directory produced identical object files for all 161 modules, and leanchecker and nanoda accepted the three exports. The table lists the exported declarations and the declarations checked by nanoda. The program verify.py replays the integer certificates and all 27 shell inequalities independently of the Lean build.
+The proofs use Lean 4.37.1 without Mathlib. The three theorems depend on the standard axioms propext, Classical.choice and Quot.sound. The checkers leanchecker and nanoda accepted the three exports. The table lists the exported declarations and the declarations checked by nanoda. The program verify.py replays the integer certificates and all 27 shell inequalities separately from the Lean build.
 
 \section*{\color{ink}References}
 
