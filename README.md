@@ -10,7 +10,7 @@ Let A(n,d,w) be the maximum number of distinct binary words of length n and weig
 | (27,8,12) | 10460 | 10459 | 10348 | ub_27_8_12 |
 | (28,8,14) | 22710 | 22419 | 22147 | ub_28_8_14 |
 
-The comparison columns give the table of Brouwer and the bounds of ekrenzke/constant-weight-codes at commit 71e8d0aa of 24 December 2026, both checked on 26 December 2026. MANUSCRIPT.md gives the argument and the references, MANUSCRIPT.pdf is its typeset version, and SUMMARY_KO.md is a summary in Korean.
+The comparison columns give the table of Brouwer and the bounds of ekrenzke/constant-weight-codes at commit 71e8d0aa of 24 December 2026, both checked on 26 December 2026. MANUSCRIPT.md gives the argument and the references, and MANUSCRIPT.pdf is its typeset version.
 
 ## Integer replay
 
@@ -25,7 +25,7 @@ The first command checks the listed SHA-256 digests, reads the orbit terms from 
 
 ## Lean replay
 
-The proofs use Lean 4.37.1 without Mathlib. The three theorems depend on the standard axioms propext, Classical.choice and Quot.sound. Two builds from an empty directory produced byte-identical object files for all 161 modules. leanchecker and nanoda accepted the three exports with only these axioms permitted.
+The proofs use Lean 4.37.1 without Mathlib. The three theorems depend on the standard axioms propext, Classical.choice and Quot.sound. leanchecker and nanoda accepted the three exports with only these axioms permitted.
 
 To repeat the build, use Lean 4.37.1 and a writable copy. A serial build takes about half an hour, and WeightBound/A28/Main.lean needs about 10 GB of memory. From the lean directory, the following POSIX shell commands compile one module at a time in dependency order and inspect the public theorems.
 
